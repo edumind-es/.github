@@ -54,11 +54,24 @@ const state = {
   mode:'mc', ops:new Set(['sum','mul']), digits:new Set([3,4]), level:3, remainder:false,
   qCount:10, useTeams:false, numTeams:2, teamNames:[],
   teamColors:['#e8354a','#2d6be4','#28a86e','#f5a623','#7c3aed'],
-  duaHints:true, duaTools:true, duaPad:true, useTimer:false, timerSecs:60,
+  duaHints:true, duaTools:true, duaPad:true, useTimer:false, timerSecs:60, teamMode:'turns',
 };
-const game = { questions:[], current:0, answers:[], teamScores:[], currentTeam:0, correct:0, wrong:0, score:0, streak:0, maxStreak:0, timer:null, timerVal:0, locked:false, aidLevel:0 };
+const game = { questions:[], current:0, answers:[], teamScores:[], currentTeam:0, correct:0, wrong:0, score:0, streak:0, maxStreak:0, timer:null, timerVal:0, locked:false, aidLevel:0, tried:[], token:0 };
 const DEFAULT_TEAMS = ['Equipo Rojo 🔴','Equipo Azul 🔵','Equipo Verde 🟢','Equipo Naranja 🟠','Equipo Morado 🟣'];
 const STORE = 'edumind-mathblast-2-niveles';
+const TEAM_MODES = { turns:'Por turnos', coop:'Cooperativo', comp:'Competitivo · rebote' };
+const TEAM_NOTES = {
+  turns: 'Cada equipo responde su pregunta y suma sus propios puntos (10 por acierto + bonus por racha).',
+  coop: 'Todas las respuestas correctas suman al mismo marcador. Al final veréis lo que aportó cada equipo, sin ganadores ni perdedores.',
+  comp: 'En cada pregunta empieza un equipo distinto. Si falla, la pregunta rebota al siguiente. Acierto a la primera: 10 puntos; de rebote: 5. En opción múltiple, las respuestas falladas se tachan.',
+};
+
+/* Rondas justas: dentro de una ronda todos los equipos reciben el mismo tipo de pregunta
+   (misma operación, mismas cifras, misma plantilla). Solo cambian los números. */
+let ROUND = null;
+function fix(key, fn) { if (!ROUND) return fn(); if (!ROUND.has(key)) ROUND.set(key, fn()); return ROUND.get(key); }
+const isTeams = m => state.useTeams && (!m || state.teamMode === m);
+function totalQuestions() { return state.useTeams ? Math.ceil(state.qCount / state.numTeams) * state.numTeams : state.qCount; }
 
 /* ============================================================
    CONFIGURACIÓN (pantalla inicial)
@@ -96,6 +109,7 @@ function selectLevel(l) {
 function selectQ(n) { state.qCount = n; syncUI(); }
 function toggleTeams() { state.useTeams = !state.useTeams; syncUI(); if (state.useTeams) buildTeamInputs(); }
 function selectNumTeams(n) { state.numTeams = n; syncUI(); buildTeamInputs(); }
+function selectTeamMode(m) { state.teamMode = m; syncUI(); }
 function buildTeamInputs() {
   const cont = $('#teamInputs'); cont.innerHTML = '';
   for (let i = 0; i < state.numTeams; i++) {
@@ -104,12 +118,16 @@ function buildTeamInputs() {
   }
 }
 function syncUI() {
-  $$('.mode-btn').forEach(b => b.classList.toggle('selected', b.dataset.mode === state.mode));
+  $$('.mode-btn[data-mode]').forEach(b => b.classList.toggle('selected', b.dataset.mode === state.mode));
   $$('.op-card').forEach(b => { b.setAttribute('aria-pressed', state.ops.has(b.dataset.op)); b.setAttribute('aria-disabled', FORMATS[b.dataset.op].min > state.level); });
   $$('.pill.digit').forEach(b => b.classList.toggle('selected', state.digits.has(+b.dataset.d)));
   $$('.pill.lvl').forEach(b => b.classList.toggle('selected', +b.dataset.l === state.level));
   $$('#qcountRow .pill').forEach(b => b.classList.toggle('selected', +b.dataset.q === state.qCount));
   $$('[data-n]').forEach(b => b.classList.toggle('selected', +b.dataset.n === state.numTeams));
+  $$('[data-tm]').forEach(b => b.classList.toggle('selected', b.dataset.tm === state.teamMode));
+  $('#teamModeNote').textContent = TEAM_NOTES[state.teamMode];
+  const tq = totalQuestions(), rounds = tq / state.numTeams;
+  $('#roundsNote').textContent = state.useTeams ? `Se juegan rondas completas: ${tq} preguntas = ${rounds} ronda${rounds > 1 ? 's' : ''}. En cada ronda, todos los equipos reciben el mismo tipo de pregunta.` : '';
   const t = $('#teamsToggle'); t.setAttribute('aria-pressed', state.useTeams);
   $('#teamsToggleLabel').textContent = state.useTeams ? 'Activado ✓' : 'Desactivado';
   $('#teamsConfig').classList.toggle('visible', state.useTeams);
@@ -133,6 +151,7 @@ function loadSettings() {
     if (s) {
       Object.assign(state, s, { ops:new Set((s.ops || []).filter(o => FORMATS[o])), digits:new Set(s.digits || [1,2]) });
       if (!(state.level >= 1 && state.level <= 4)) state.level = 3;
+      if (!TEAM_MODES[state.teamMode]) state.teamMode = 'turns';
       [...state.ops].forEach(o => { if (FORMATS[o].min > state.level) state.ops.delete(o); });
       if (!state.ops.size) state.ops = new Set(['sum','mul']);
     }
@@ -228,20 +247,20 @@ function longDiv(a, b) {
 /* ============================================================
    GENERADORES
 ============================================================ */
-function genNumber(digits) {
-  const d = pick([...digits]);
+function genNumber(digits, slot) {
+  const d = fix('dig' + (slot || ''), () => pick([...digits]));
   return R(d === 1 ? 1 : 10 ** (d - 1), 10 ** d - 1);
 }
 function byLevel(pools) {                        // pools = {nivel: [...]}; 70 % del nivel actual, 30 % de repaso de niveles anteriores
   const L = state.level;
   let cur = L; while (cur > 1 && !(pools[cur] && pools[cur].length)) cur--;
   const lower = Object.keys(pools).filter(k => +k < cur).flatMap(k => pools[k]);
-  return (lower.length && Math.random() < .3) ? pick(lower) : pick(pools[cur]);
+  return fix('lvl', () => (lower.length && Math.random() < .3) ? pick(lower) : pick(pools[cur]));
 }
 
 const GEN = {
   sum() {
-    const a = genNumber(state.digits), b = genNumber(state.digits), ans = a + b;
+    const a = genNumber(state.digits, 'a'), b = genNumber(state.digits, 'b'), ans = a + b;
     const steps = [];
     if (a < 10 && b < 10) {
       steps.push(`${a} + ${b} = <b>${ans}</b>`, `Truco: parte del mayor (${Math.max(a, b)}) y cuenta ${Math.min(a, b)} hacia delante.`);
@@ -264,7 +283,7 @@ const GEN = {
   },
 
   sub() {
-    let a = genNumber(state.digits), b = genNumber(state.digits);
+    let a = genNumber(state.digits, 'a'), b = genNumber(state.digits, 'b');
     if (b > a) [a, b] = [b, a];
     if (a === b) a += R(1, 9);
     const ans = a - b;
@@ -294,8 +313,8 @@ const GEN = {
     let a, b;
     if (state.level === 1) { a = R(2, 5); b = R(2, 10); }          // 1.º ciclo: grupos iguales pequeños
     else {
-      a = R(2, 9); if (maxD >= 3 && state.level >= 3 && Math.random() < .3) a = R(11, 49);
-      b = genNumber(state.digits); if (b === 1) b = R(2, 9);
+      a = R(2, 9); if (maxD >= 3 && state.level >= 3 && fix('mulBig', () => Math.random() < .3)) a = R(11, 49);
+      b = genNumber(state.digits, 'b'); if (b === 1) b = R(2, 9);
     }
     const ans = a * b;
     const rows = partsOf(a), cols = partsOf(b), partials = [];
@@ -321,7 +340,8 @@ const GEN = {
     else {
       b = R(2, 9);
       const maxQ = Math.min(Math.floor((10 ** maxD - 1) / b), 99);
-      q = R(1, Math.max(1, maxQ)); if (q < 2 && maxQ >= 2) q = R(2, maxQ);
+      const big = maxQ >= 10 && fix('qBig', () => Math.random() < .75);
+      q = big ? R(10, maxQ) : R(2, Math.max(2, Math.min(9, maxQ)));
     }
     const r = state.remainder ? R(0, b - 1) : 0, a = b * q + r;
     return divisionQuestion(a, b, q, r, 'div');
@@ -374,8 +394,8 @@ const GEN = {
       let b, e;
       if (kind === 'sq') { b = R(2, 10); e = 2; }
       else if (kind === 'cube') { b = R(2, 5); e = 3; }
-      else if (kind === 'pow') { do { b = R(2, 9); e = R(2, 4); } while (b ** e > 10000); }
-      else { do { b = R(2, 12); e = R(2, 5); } while (b ** e > 50000 || (b > 5 && e > 3)); }
+      else if (kind === 'pow') { e = fix('e', () => R(2, 4)); do { b = R(2, 9); } while (b ** e > 10000); }
+      else { e = fix('e', () => R(2, 5)); do { b = R(2, 12); } while (b ** e > 50000 || (b > 5 && e > 3)); }
       ans = b ** e; html = `${pw(b, e)} <span class="q-eq">= ?</span>`; plain = `${b}^${e}`;
       steps = [`${pw(b, e)} = ${expand(b, e)}`, ...chain(b, e), `Resultado: <b>${fmt(ans)}</b>`];
       hint = `La base (${b}) se multiplica por sí misma ${e} veces.`;
@@ -398,7 +418,7 @@ const GEN = {
       tools = [{ t: 'Cuenta los factores', h: `<div class="chips">${Array(e).fill(0).map(() => `<span class="hl">${b}</span>`).join('<span style="border:none;background:none">×</span>')}</div>` }];
       traps = [b, e + 1, e - 1, b * e];
     } else if (kind === 'base') {
-      const e = pick([2, 2, 3]), b = e === 2 ? R(4, 15) : R(2, 6);
+      const e = fix('e', () => pick([2, 2, 3])), b = e === 2 ? R(4, 15) : R(2, 6);
       ans = b; const N = b ** e; html = `?<sup>${e}</sup> = ${fmt(N)}`; plain = `?^${e} = ${N}`;
       steps = [`Buscamos un número que, multiplicado ${e} veces por sí mismo, dé ${fmt(N)}.`, `${expand(b, e)} = ${fmt(N)} → la base es <b>${b}</b>`];
       hint = 'Prueba con números y compruébalo multiplicando.';
@@ -537,7 +557,7 @@ function problemQuestion() {
 }
 
 function generateQuestion() {
-  const op = pick([...state.ops]);
+  const op = fix('op', () => pick([...state.ops]));
   const q = GEN[op]();
   q.op = op; q.kind = q.kind || 'num'; q.unit = q.unit || '';
   return q;
@@ -587,17 +607,23 @@ function startGame() {
   saveSettings();
 
   game.questions = [];
-  const seen = new Set();
-  for (let i = 0, guard = 0; i < state.qCount && guard < 500; guard++) {
-    const q = generateQuestion();
-    if (seen.has(q.plain) && guard < 400) continue;
-    seen.add(q.plain); game.questions.push(q); i++;
+  const seen = new Set(), total = totalQuestions(), perRound = state.useTeams ? state.numTeams : 1;
+  for (let r = 0; r < total / perRound; r++) {
+    ROUND = state.useTeams ? new Map() : null;      // misma familia de pregunta para todos los equipos de la ronda
+    for (let i = 0, guard = 0; i < perRound && guard < 200; guard++) {
+      const q = generateQuestion();
+      if (seen.has(q.plain) && guard < 150) continue;
+      seen.add(q.plain); q.round = r; game.questions.push(q); i++;
+    }
   }
-  Object.assign(game, { current:0, answers:[], correct:0, wrong:0, score:0, streak:0, maxStreak:0, currentTeam:0, teamScores:Array(state.numTeams).fill(0), locked:false });
+  ROUND = null;
+  Object.assign(game, { current:0, answers:[], correct:0, wrong:0, score:0, streak:0, maxStreak:0, currentTeam:0, teamScores:Array(state.numTeams).fill(0), locked:false, tried:[], token:game.token + 1 });
   showScreen('game');
   $('#hudTimerWrap').classList.toggle('hidden', !state.useTimer);
   $('#teamBanner').style.display = state.useTeams ? '' : 'none';
-  $('#hudScoreWrap').style.display = state.useTeams ? 'none' : '';
+  $('#hudScoreWrap').style.display = isTeams() && !isTeams('coop') ? 'none' : '';
+  $('#hudScoreLabel').textContent = isTeams('coop') ? 'Entre todos' : 'Puntos';
+  $('#skipBtn').textContent = isTeams('comp') ? '⏭ Pasar (rebote)' : '⏭ Saltar';
   $('#teamScores').classList.toggle('hidden', !state.useTeams);
   if (state.useTeams) buildTeamScoreCards();
   $('#toolsBtn').classList.toggle('hidden', !state.duaTools);
@@ -622,12 +648,8 @@ function renderQuestion() {
   $('#progressBar').style.width = `${(idx / total) * 100}%`;
   $('#hudCorrect').textContent = game.correct; $('#hudWrong').textContent = game.wrong; $('#hudScore').textContent = game.score;
 
-  if (state.useTeams) {
-    const ti = game.currentTeam, c = state.teamColors[ti], bn = $('#teamBanner');
-    bn.style.background = c + '22'; bn.style.borderColor = c; bn.style.color = c;
-    bn.textContent = '👥 ' + state.teamNames[ti] + ' — ¡Os toca!';
-    for (let i = 0; i < state.numTeams; i++) { const el = $('#tsCard' + i); if (el) el.classList.toggle('active', i === ti); }
-  }
+  game.tried = [];
+  if (state.useTeams) { game.currentTeam = idx % state.numTeams; updateTeamBanner(false); }
 
   const badge = $('#opBadge'); badge.textContent = F.badge; badge.style.setProperty('--c', F.c);
   const qEl = $('#questionText'); qEl.innerHTML = q.html; qEl.style.setProperty('--c', F.c); qEl.classList.remove('shake');
@@ -677,7 +699,7 @@ function startTimer(q) {
   $('#hudTimer').textContent = game.timerVal;
   game.timer = setInterval(() => {
     game.timerVal--; $('#hudTimer').textContent = game.timerVal;
-    if (game.timerVal <= 0) { clearInterval(game.timer); if (!game.locked) { game.locked = true; processAnswer(false, q, null); showFeedback(false, q, '⏱️ ¡Se acabó el tiempo!'); } }
+    if (game.timerVal <= 0) { clearInterval(game.timer); if (!game.locked) { game.locked = true; handleWrong(q, null, '⏱️ ¡Se acabó el tiempo!'); } }
   }, 1000);
 }
 
@@ -688,9 +710,13 @@ function submitAnswer(val, btn) {
   const q = game.questions[game.current];
   game.locked = true; clearInterval(game.timer);
   const correct = keyOf(q, val) === keyOf(q, q.answer);
+  if (correct) { revealMC(); finish(true, q, val); return; }
+  btn.classList.add('wrong'); btn.disabled = true; btn.dataset.out = '1';   // queda tachada si hay rebote
+  handleWrong(q, val);
+}
+function revealMC() {
+  const q = game.questions[game.current];
   $$('.mc-btn').forEach(b => { b.disabled = true; if (b.dataset.key === keyOf(q, q.answer)) b.classList.add('correct'); });
-  if (!correct) btn.classList.add('wrong');
-  finish(correct, q, val);
 }
 
 function submitFree() {
@@ -709,7 +735,7 @@ function submitFree() {
   const correct = keyOf(q, val) === keyOf(q, q.answer);
   $$('.free-input').forEach(inp => { inp.disabled = true; inp.style.borderColor = correct ? 'var(--green)' : 'var(--red)'; inp.style.background = correct ? 'var(--green-l)' : 'var(--red-l)'; });
   if (!correct) $('#questionText').classList.add('shake');
-  finish(correct, q, val);
+  if (correct) finish(true, q, val); else handleWrong(q, val);
 }
 function shakeEmpty() { $$('.free-input').forEach(i => { if (!i.value.trim()) { i.classList.add('shake'); setTimeout(() => i.classList.remove('shake'), 400); } }); }
 
@@ -719,11 +745,59 @@ function finish(correct, q, val) {
   else showFeedback(false, q);
 }
 
+/* ---------- Rebote (modo competitivo) ---------- */
+function canRebound() {
+  if (!isTeams('comp') || game.tried.length + 1 >= state.numTeams) return false;
+  return state.mode !== 'mc' || $$('.mc-btn:not([data-out])').length >= 2;   // nunca regalar la única opción que queda
+}
+function handleWrong(q, val, msg, skipped) {
+  if (canRebound()) { rebound(q, val, msg); return; }
+  if (state.mode === 'mc') revealMC();
+  game.tried.push({ team: game.currentTeam, given: val });
+  processAnswer(false, q, val, skipped);
+  showFeedback(false, q, msg);
+}
+function rebound(q, val, msg) {
+  game.tried.push({ team: game.currentTeam, given: val });
+  game.currentTeam = (game.currentTeam + 1) % state.numTeams;
+  const ov = $('#feedbackOverlay'), tok = game.token, idx = game.current;
+  ov.className = 'feedback-overlay show rb';
+  ov.innerHTML = '<div class="feedback-bubble rb">↪️ ¡Rebote!</div><div class="rb-msg"></div>';
+  ov.querySelector('.rb-msg').textContent = (msg ? msg + ' · ' : '') + 'Turno de ' + state.teamNames[game.currentTeam];
+  setTimeout(() => {
+    if (tok !== game.token || idx !== game.current || !$('#screen-game').classList.contains('active')) return;
+    hideFeedback();
+    $$('.free-input').forEach(inp => { inp.disabled = false; inp.value = ''; inp.style.borderColor = ''; inp.style.background = ''; });
+    $('#questionText').classList.remove('shake');
+    updateTeamBanner(true);
+    game.locked = false;
+    if (state.useTimer) startTimer(q);
+    const f = $('.free-input'); if (f) f.focus();
+  }, 1500);
+}
+function updateTeamBanner(isRebound) {
+  const ti = game.currentTeam, c = state.teamColors[ti], name = state.teamNames[ti], bn = $('#teamBanner');
+  const q = game.questions[game.current], rounds = game.questions.length / state.numTeams;
+  bn.style.background = c + '22'; bn.style.borderColor = c; bn.style.color = c;
+  const msg = state.teamMode === 'coop' ? `🤝 ${name} — ¡aportad al marcador común!`
+    : state.teamMode === 'comp' ? (isRebound ? `↪️ ¡Rebote! ${name}, os toca` : `🎯 ${name} — primer intento`)
+    : `👥 ${name} — ¡Os toca!`;
+  bn.innerHTML = '<small class="round-tag"></small><span></span>';
+  bn.querySelector('.round-tag').textContent = `Ronda ${q.round + 1}/${rounds} · ${FORMATS[q.op].name}`;
+  bn.querySelector('span').textContent = msg;
+  for (let i = 0; i < state.numTeams; i++) {
+    const el = $('#tsCard' + i); if (!el) continue;
+    el.classList.toggle('active', i === ti);
+    el.classList.toggle('out', game.tried.some(t => t.team === i));
+  }
+}
+
 function processAnswer(correct, q, given, skipped) {
-  game.answers.push({ q, given, correct, skipped: !!skipped, aid: game.aidLevel, team: state.useTeams ? game.currentTeam : null });
+  const team = !state.useTeams ? null : (isTeams('comp') && !correct ? null : game.currentTeam);
+  game.answers.push({ q, given, correct, skipped: !!skipped, aid: game.aidLevel, team, tries: game.tried.slice() });
   if (correct) {
     game.correct++; game.streak++; game.maxStreak = Math.max(game.maxStreak, game.streak);
-    const pts = 10 + (game.streak > 1 ? (game.streak - 1) * 2 : 0);
+    const pts = isTeams('comp') ? (game.tried.length ? 5 : 10) : 10 + (game.streak > 1 ? (game.streak - 1) * 2 : 0);
     game.score += pts;
     if (state.useTeams) { game.teamScores[game.currentTeam] += pts; const el = $('#tsPoints' + game.currentTeam); if (el) el.textContent = game.teamScores[game.currentTeam]; }
   } else { game.wrong++; game.streak = 0; }
@@ -733,7 +807,6 @@ function processAnswer(correct, q, given, skipped) {
 function nextQuestion() {
   hideFeedback();
   game.current++;
-  if (state.useTeams) game.currentTeam = (game.currentTeam + 1) % state.numTeams;
   renderQuestion();
 }
 
@@ -742,8 +815,7 @@ function skipQuestion() {
   clearInterval(game.timer);
   const q = game.questions[game.current];
   game.locked = true;
-  processAnswer(false, q, null, true);
-  showFeedback(false, q, '⏭ Pregunta saltada');
+  handleWrong(q, null, isTeams('comp') ? '⏭ Pasan' : '⏭ Pregunta saltada', true);
 }
 
 let quitArmed = null;
@@ -844,16 +916,16 @@ function endGame() {
 }
 function buildResults() {
   const total = game.questions.length, pct = Math.round(game.correct / total * 100);
-  $('#resultsTitle').textContent = pct >= 90 ? '🏆 ¡Campeón/a!' : pct >= 70 ? '⭐ ¡Muy bien!' : pct >= 50 ? '💪 ¡Buen trabajo!' : '🌱 ¡Sigue practicando!';
-  if (state.useTeams) {
-    $('#soloResults').style.display = 'none'; $('#teamsResults').classList.remove('hidden'); buildPodium();
-  } else {
-    $('#soloResults').style.display = ''; $('#teamsResults').classList.add('hidden');
-    $('#soloScore').textContent = game.score;
-    $('#soloScoreSub').textContent = `puntos · ${game.correct}/${total} bien`;
-    $('#statCorrect').textContent = game.correct; $('#statWrong').textContent = game.wrong;
-    $('#statPct').textContent = pct + '%'; $('#statStreak').textContent = game.maxStreak;
-  }
+  const coop = isTeams('coop');
+  $('#resultsTitle').textContent = coop ? (pct >= 70 ? '🤝 ¡Equipazo!' : '🤝 ¡Juntos seguimos mejorando!')
+    : pct >= 90 ? '🏆 ¡Campeón/a!' : pct >= 70 ? '⭐ ¡Muy bien!' : pct >= 50 ? '💪 ¡Buen trabajo!' : '🌱 ¡Sigue practicando!';
+  $('#teamsResults').classList.toggle('hidden', !state.useTeams);
+  $('#soloResults').style.display = state.useTeams && !coop ? 'none' : '';
+  if (state.useTeams) (coop ? buildCoop : buildPodium)();
+  $('#soloScore').textContent = game.score;
+  $('#soloScoreSub').textContent = `${coop ? 'puntos entre todos' : 'puntos'} · ${game.correct}/${total} bien`;
+  $('#statCorrect').textContent = game.correct; $('#statWrong').textContent = game.wrong;
+  $('#statPct').textContent = pct + '%'; $('#statStreak').textContent = game.maxStreak;
   // por formato
   const by = {};
   game.answers.forEach(a => { const b = by[a.q.op] = by[a.q.op] || { n:0, ok:0, aid:0 }; b.n++; if (a.correct) b.ok++; if (a.aid) b.aid++; });
@@ -870,11 +942,26 @@ function buildResults() {
       : `<span class="h-badge ko">❌ ${ansText(a.q, a.given)} → ${ansText(a.q, a.q.answer)}</span>`;
     row.innerHTML = `<div><span class="h-q"></span>${a.aid ? `<span class="h-aid">🧰 ${a.aid}</span>` : ''}<span class="h-team"></span></div>${badge}`;
     row.querySelector('.h-q').textContent = a.q.problem ? a.q.plain : a.q.plain + ' = ?';
-    if (a.team !== null) row.querySelector('.h-team').textContent = state.teamNames[a.team];
+    const ht = row.querySelector('.h-team'), nr = a.tries.length;
+    if (isTeams('comp')) ht.textContent = a.correct ? state.teamNames[a.team] + (nr ? ` · ${nr} rebote${nr > 1 ? 's' : ''}` : '') : 'Nadie acertó';
+    else if (a.team !== null) ht.textContent = state.teamNames[a.team];
     hist.appendChild(row);
   });
 }
+function buildCoop() {
+  $('#podium').innerHTML = '';
+  const box = $('#coopBars'), max = Math.max(1, ...game.teamScores);
+  box.innerHTML = '<div class="section-title">🤝 Lo que aportó cada equipo</div>';
+  for (let i = 0; i < state.numTeams; i++) {
+    const c = state.teamColors[i], mine = game.answers.filter(a => a.team === i), ok = mine.filter(a => a.correct).length;
+    const row = document.createElement('div'); row.className = 'coop-row';
+    row.innerHTML = `<span class="coop-name" style="color:${c}"></span><div class="bar"><i style="width:${game.teamScores[i] / max * 100}%;background:${c}"></i></div><b>${game.teamScores[i]} pts · ${ok}/${mine.length}</b>`;
+    row.querySelector('.coop-name').textContent = state.teamNames[i];
+    box.appendChild(row);
+  }
+}
 function buildPodium() {
+  $('#coopBars').innerHTML = '';
   const ranked = state.teamNames.slice(0, state.numTeams).map((name, i) => ({ name, score: game.teamScores[i], color: state.teamColors[i] })).sort((a, b) => b.score - a.score);
   const podium = $('#podium'); podium.innerHTML = '';
   const order = ranked.length >= 3 ? [ranked[1], ranked[0], ranked[2]] : ranked.length === 2 ? [ranked[1], ranked[0]] : [ranked[0]];

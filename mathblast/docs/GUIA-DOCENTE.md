@@ -27,6 +27,23 @@ En nivel 1, la multiplicación y la división se limitan a grupos y repartos peq
 - **Trabajo individual con apoyos**: deja activadas las herramientas y revisa al final la columna «Con ayuda» de la tabla de resultados.
 - **Rincón de problemas**: solo el formato «Problemas», en respuesta libre y sin temporizador.
 
+## Modos de equipos
+
+| Modo | Cómo funciona | Puntuación |
+|---|---|---|
+| 👥 Por turnos | Cada equipo responde su propia pregunta | 10 por acierto + bonus por racha. Podio |
+| 🤝 Cooperativo | Cada equipo responde su pregunta y todo suma a un marcador común | Total del grupo + barra de lo que aportó cada equipo. Sin podio |
+| 🎯 Competitivo con rebote | Un equipo responde; si falla, la pregunta pasa al siguiente, hasta que alguien acierte | 10 a la primera, 5 de rebote. Podio |
+
+**Rondas justas.** Con equipos, la partida se divide en rondas de tantas preguntas como equipos. En cada ronda todos reciben el mismo tipo de pregunta: misma operación, mismo número de cifras y misma plantilla (por ejemplo, el mismo tipo de problema o de operación combinada). Por eso el número de preguntas se redondea hacia arriba para completar rondas: con 3 equipos y 10 preguntas se juegan 12.
+
+**En el competitivo:**
+- Cada pregunta la empieza un equipo distinto, así que en cada ronda todos tienen el primer intento una vez.
+- El botón «Saltar» pasa a ser «Pasar»: el equipo renuncia y la pregunta rebota.
+- Si se acaba el tiempo, también rebota, y el siguiente equipo empieza con el temporizador completo.
+- En opción múltiple, las respuestas falladas se tachan. Para no regalar puntos, nunca rebota cuando solo queda la respuesta correcta.
+- Si ningún equipo acierta, se muestra la solución paso a paso y nadie puntúa.
+
 ## Cómo graduar la dificultad
 
 - **Menos exigente**: opción múltiple, menos cifras, sin temporizador, todas las ayudas activadas.

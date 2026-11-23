@@ -12,7 +12,11 @@ Forma parte del ecosistema de apps educativas libres [EDUmind](https://edumind.e
   - Siguiente nivel: problemas contextualizados, división con divisor de 2 cifras, operaciones combinadas, potencias, raíz cuadrada, m.c.d. y m.c.m.
 - **Dos modos de respuesta**: opción múltiple (con distractores basados en errores típicos, como sumar sin llevar) o respuesta libre.
 - **Divisiones con resto**: se responde cociente y resto por separado.
-- **Modo equipos**: de 2 a 5 equipos por turnos, con marcador y podio final.
+- **Modo equipos** (de 2 a 5 equipos), con tres formas de jugar:
+  - **Por turnos**: cada equipo responde su pregunta y suma sus propios puntos. Podio final.
+  - **Cooperativo**: cada equipo aporta sus aciertos a un marcador común. Al final se ve lo que aportó cada equipo, sin ganadores ni perdedores.
+  - **Competitivo con rebote**: si un equipo falla, la pregunta rebota al siguiente hasta que alguien acierta. 10 puntos a la primera y 5 de rebote. Podio final.
+- **Rondas justas**: con equipos, la partida se organiza en rondas y todos los equipos reciben en cada ronda el mismo tipo de pregunta (misma operación, mismas cifras, misma plantilla). Solo cambian los números.
 - **Resultados**: puntos con bonus por racha, precisión, tabla por formato (indicando dónde se usó ayuda) e historial completo de preguntas.
 
 ## Apoyos DUA (Diseño Universal para el Aprendizaje)

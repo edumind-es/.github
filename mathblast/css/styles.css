@@ -257,10 +257,24 @@ html.vm .dua-hint{opacity:1}
 html.vm .question-text .q-eq{color:#555}
 html.vm mark.dato{background:#ffe14d;border-bottom-color:#000}
 
+/* MODOS DE EQUIPO */
+.tm-btns{grid-template-columns:repeat(3,1fr);margin-bottom:8px}
+.round-tag{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.07em;opacity:.8;margin-bottom:2px}
+.team-score-card.out{opacity:.4}
+.feedback-overlay.rb{background:rgba(255,254,247,.85)}
+.feedback-bubble.rb{background:var(--amber-l);color:#b45309}
+.rb-msg{margin-top:18px;font-family:var(--font-display);font-size:1.4rem;background:var(--paper);border:var(--sketch-border);border-radius:14px;padding:10px 22px;box-shadow:var(--sketch-shadow-sm);text-align:center}
+.coop-row{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:10px;align-items:center;margin-top:10px;font-weight:800;text-align:left}
+.coop-name{font-family:var(--font-display);font-weight:400}
+.coop-row .bar{height:14px;border:2px solid var(--ink);border-radius:7px;overflow:hidden;background:var(--paper);min-width:60px}
+.coop-row .bar i{display:block;height:100%}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:520px){
   .op-grid{grid-template-columns:repeat(2,1fr)}
   .setup-section{padding:16px}
-  .mode-btns{grid-template-columns:1fr}
+  .mode-btns,.tm-btns{grid-template-columns:1fr}
+  .coop-row{grid-template-columns:1fr auto}
+  .coop-row .bar{grid-column:1/-1;grid-row:2}
   .free-input{width:150px}
 }

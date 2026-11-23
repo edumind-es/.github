@@ -1,6 +1,6 @@
 /* MathBlast! 2.0 · Service worker: permite jugar sin conexión.
    Sube el número de versión cada vez que cambies un archivo de la app. */
-const CACHE = 'mathblast-v2.0.0';
+const CACHE = 'mathblast-v2.1.0';
 const APP = ['./', 'index.html', 'css/styles.css', 'js/app.js', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', e => {

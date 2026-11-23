@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2.1.0 · 2026-11-23
+
+- Nuevo modo de equipos **cooperativo**: todos los aciertos suman a un marcador común y al final se muestra lo que aportó cada equipo.
+- Nuevo modo de equipos **competitivo con rebote**: si un equipo falla, la pregunta pasa al siguiente (10 puntos a la primera y 5 de rebote).
+- **Rondas justas** en todos los modos de equipos: en cada ronda todos los equipos reciben el mismo tipo de pregunta.
+- En el marcador de equipos se ve la ronda en curso y el formato.
+
 ## 2.0.0 · 2026-11-07
 
 Primera versión como proyecto independiente.
