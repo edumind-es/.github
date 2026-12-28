@@ -1,6 +1,6 @@
 # EDUmind
 
-**Ecosistema de aplicaciones educativas libres**, creado por [Luis Vilela Acuña](https://edumind.es/es/project/author) — maestro de Educación Física en Pontevedra (Galicia) — mediante desarrollo conversacional con IA.
+**Ecosistema de aplicaciones educativas libres**, creado y mantenido por [Luis Vilela Acuña](https://github.com/luisvilelaacuna) ([sobre el autor](https://edumind.es/es/project/author)) — maestro de Educación Física en Pontevedra (Galicia) — mediante desarrollo conversacional con IA.
 
 🌐 **Web:** [edumind.es](https://edumind.es) · 📱 **Catálogo de apps:** [edumind.es/es/apps](https://edumind.es/es/apps)
 
@@ -29,8 +29,13 @@ EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de
 | [edumind-miclase](https://github.com/edumind-es/edumind-miclase) | [miclase.edumind.es](https://miclase.edumind.es) | Cuaderno docente local-first (los datos de aula viven en el navegador) |
 | [edumind-quiz](https://github.com/edumind-es/edumind-quiz) | [quiz.edumind.es](https://quiz.edumind.es) | Quiz educativo con dinámica de juego |
 | [eink-edumind](https://github.com/edumind-es/eink-edumind) | — | Sistema CSS para lectura e-ink e impresión |
-
-En preparación de release pública: **MiApp** ([miapp.edumind.es](https://miapp.edumind.es)). Mientras tanto, su código fuente completo está disponible bajo petición (`contacto@edumind.es`), conforme a AGPL-3.0 art. 13.
+| [edumind-miapp](https://github.com/edumind-es/edumind-miapp) | [miapp.edumind.es](https://miapp.edumind.es) | Asistente educativo con IA |
+| [reloj](https://github.com/edumind-es/reloj) | [reloj.edumind.es](https://reloj.edumind.es) | Temporizadores para el aula (PWA local first, sin cuentas) |
+| [forxa](https://github.com/edumind-es/forxa) | [forxa.edumind.es](https://forxa.edumind.es) | Diseño para impresora 3D y cortadora láser en el aula |
+| [ditados](https://github.com/edumind-es/ditados) | [dictados.edumind.es](https://dictados.edumind.es) | Dictados en gallego y castellano para proyectar, imprimir y corregir |
+| [edumind-hilo](https://github.com/edumind-es/edumind-hilo) | [hilos.edumind.es](https://hilos.edumind.es) | Sociograma de aula local-first, sin servidor |
+| [depurador-lopd](https://github.com/edumind-es/depurador-lopd) | [cam.edumind.es](https://cam.edumind.es) | Cámara de evidencias de aprendizaje anonimizadas en el propio dispositivo |
+| [motor](https://github.com/edumind-es/motor) | [motor.edumind.es](https://motor.edumind.es) | Análisis psicomotor para Educación Física con la cámara del dispositivo |
 
 Los repositorios son *releases* de código saneadas para revisión y auditoría: no incluyen secretos, configuración de despliegue ni datos de aula. Ver `OPEN_SOURCE_RELEASE.md` en cada repo.
 
