@@ -1,17 +1,17 @@
 # EDUmind
 
-**Ecosistema de aplicaciones educativas libres**, creado por [Luis Vilela Acuña](https://edumind.es/es/project/author) — maestro de Educación Física en Pontevedra (Galicia) — mediante desarrollo conversacional con IA.
+**Ecosistema de aplicaciones educativas libres**, creado y mantenido por [Luis Vilela Acuña](https://github.com/luisvilelaacuna) ([sobre el autor](https://edumind.es/es/project/author)) — maestro de Educación Física en Pontevedra (Galicia) — mediante desarrollo conversacional con IA.
 
 🌐 **Web:** [edumind.es](https://edumind.es) · 📱 **Catálogo de apps:** [edumind.es/es/apps](https://edumind.es/es/apps)
 
 ## Licenciamiento
 
-Todo el código se publica bajo doble licencia, a elección del usuario:
+Salvo que el repositorio indique otra cosa, el código se publica bajo doble licencia, a elección del usuario:
 
 - **[AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html)** — GNU Affero General Public License
 - **[EUPL-1.2](https://eupl.eu/1.2/es/)** — Licencia Pública de la Unión Europea
 
-EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de marca no forman parte de la licencia de software (ver `TRADEMARKS.md` en cada repositorio).
+EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de marca no forman parte de la licencia de software (ver `TRADEMARKS.md` en los repositorios).
 
 ## Repositorios
 
@@ -29,10 +29,15 @@ EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de
 | [edumind-miclase](https://github.com/edumind-es/edumind-miclase) | [miclase.edumind.es](https://miclase.edumind.es) | Cuaderno docente local-first (los datos de aula viven en el navegador) |
 | [edumind-quiz](https://github.com/edumind-es/edumind-quiz) | [quiz.edumind.es](https://quiz.edumind.es) | Quiz educativo con dinámica de juego |
 | [eink-edumind](https://github.com/edumind-es/eink-edumind) | — | Sistema CSS para lectura e-ink e impresión |
+| [edumind-miapp](https://github.com/edumind-es/edumind-miapp) | [miapp.edumind.es](https://miapp.edumind.es) | Asistente educativo con IA |
+| [reloj](https://github.com/edumind-es/reloj) | [reloj.edumind.es](https://reloj.edumind.es) | Temporizadores para el aula (PWA local first, sin cuentas) |
+| [forxa](https://github.com/edumind-es/forxa) | [forxa.edumind.es](https://forxa.edumind.es) | Diseño para impresora 3D y cortadora láser en el aula |
+| [ditados](https://github.com/edumind-es/ditados) | [dictados.edumind.es](https://dictados.edumind.es) | Dictados en gallego y castellano para proyectar, imprimir y corregir |
+| [edumind-hilo](https://github.com/edumind-es/edumind-hilo) | [hilos.edumind.es](https://hilos.edumind.es) | Sociograma de aula local-first, sin servidor |
+| [depurador-lopd](https://github.com/edumind-es/depurador-lopd) | [cam.edumind.es](https://cam.edumind.es) | Cámara de evidencias de aprendizaje anonimizadas en el propio dispositivo |
+| [motor](https://github.com/edumind-es/motor) | [motor.edumind.es](https://motor.edumind.es) | Análisis psicomotor para Educación Física con la cámara del dispositivo |
 
-En preparación de release pública: **MiApp** ([miapp.edumind.es](https://miapp.edumind.es)). Mientras tanto, su código fuente completo está disponible bajo petición (`contacto@edumind.es`), conforme a AGPL-3.0 art. 13.
-
-Los repositorios son *releases* de código saneadas para revisión y auditoría: no incluyen secretos, configuración de despliegue ni datos de aula. Ver `OPEN_SOURCE_RELEASE.md` en cada repo.
+Los repositorios son *releases* de código saneadas para revisión y auditoría: no incluyen secretos, configuración de despliegue ni datos de aula. Ver `OPEN_SOURCE_RELEASE.md` en el repositorio, cuando exista.
 
 ## Marco pedagógico
 
@@ -40,6 +45,6 @@ Las apps se apoyan en **Los Cinco Mundos** (físico, mental, emocional, social e
 
 ## Cómo colaborar
 
-Cada repositorio tiene su guía de contribución, su código de conducta y sus plantillas de issue, todo en español. **Se puede colaborar sin programar**: contar cómo funciona una app en tu aula, reportar un fallo, revisar los textos o traducir al gallego, catalán, euskera o inglés.
+La mayoría de los repositorios tiene guía de contribución, código de conducta y plantillas de issue, todo en español. **Se puede colaborar sin programar**: contar cómo funciona una app en tu aula, reportar un fallo, revisar los textos o traducir al gallego, catalán, euskera o inglés.
 
 Si encuentras un fallo de seguridad, no abras un issue público: escribe a **contacto@edumind.es** con el asunto `[Seguridad]`. Ver el `SECURITY.md` de cada repositorio.
