@@ -6,12 +6,12 @@
 
 ## Licenciamiento
 
-Todo el código se publica bajo doble licencia, a elección del usuario:
+Salvo que el repositorio indique otra cosa, el código se publica bajo doble licencia, a elección del usuario:
 
 - **[AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html)** — GNU Affero General Public License
 - **[EUPL-1.2](https://eupl.eu/1.2/es/)** — Licencia Pública de la Unión Europea
 
-EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de marca no forman parte de la licencia de software (ver `TRADEMARKS.md` en cada repositorio).
+EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de marca no forman parte de la licencia de software (ver `TRADEMARKS.md` en los repositorios).
 
 ## Repositorios
 
@@ -37,7 +37,7 @@ EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de
 | [depurador-lopd](https://github.com/edumind-es/depurador-lopd) | [cam.edumind.es](https://cam.edumind.es) | Cámara de evidencias de aprendizaje anonimizadas en el propio dispositivo |
 | [motor](https://github.com/edumind-es/motor) | [motor.edumind.es](https://motor.edumind.es) | Análisis psicomotor para Educación Física con la cámara del dispositivo |
 
-Los repositorios son *releases* de código saneadas para revisión y auditoría: no incluyen secretos, configuración de despliegue ni datos de aula. Ver `OPEN_SOURCE_RELEASE.md` en cada repo.
+Los repositorios son *releases* de código saneadas para revisión y auditoría: no incluyen secretos, configuración de despliegue ni datos de aula. Ver `OPEN_SOURCE_RELEASE.md` en el repositorio, cuando exista.
 
 ## Marco pedagógico
 
@@ -45,6 +45,6 @@ Las apps se apoyan en **Los Cinco Mundos** (físico, mental, emocional, social e
 
 ## Cómo colaborar
 
-Cada repositorio tiene su guía de contribución, su código de conducta y sus plantillas de issue, todo en español. **Se puede colaborar sin programar**: contar cómo funciona una app en tu aula, reportar un fallo, revisar los textos o traducir al gallego, catalán, euskera o inglés.
+La mayoría de los repositorios tiene guía de contribución, código de conducta y plantillas de issue, todo en español. **Se puede colaborar sin programar**: contar cómo funciona una app en tu aula, reportar un fallo, revisar los textos o traducir al gallego, catalán, euskera o inglés.
 
 Si encuentras un fallo de seguridad, no abras un issue público: escribe a **contacto@edumind.es** con el asunto `[Seguridad]`. Ver el `SECURITY.md` de cada repositorio.
