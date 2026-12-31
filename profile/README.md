@@ -1,50 +1,88 @@
 # EDUmind
 
-**Ecosistema de aplicaciones educativas libres**, creado y mantenido por [Luis Vilela Acuña](https://github.com/luisvilelaacuna) ([sobre el autor](https://edumind.es/es/project/author)) — maestro de Educación Física en Pontevedra (Galicia) — mediante desarrollo conversacional con IA.
+[![EDUmind. Apps para tu clase. Abre una y empieza.](portadas/cabecera.jpg)](https://edumind.es/es/apps)
 
-🌐 **Web:** [edumind.es](https://edumind.es) · 📱 **Catálogo de apps:** [edumind.es/es/apps](https://edumind.es/es/apps)
+Diecisiete aplicaciones educativas para preparar la clase, proyectar, crear y convivir.
+Son gratis, se abren en el navegador y su código es público.
 
-## Licenciamiento
+**[Ver todas las apps](https://edumind.es/es/apps)** · [edumind.es](https://edumind.es) · [Escribir a Luis](mailto:contacto@edumind.es)
 
-Salvo que el repositorio indique otra cosa, el código se publica bajo doble licencia, a elección del usuario:
+¿Dudas por dónde empezar? Abre [Reloj](https://reloj.edumind.es): se abre en el navegador, se proyecta y no pide cuenta.
 
-- **[AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html)** — GNU Affero General Public License
-- **[EUPL-1.2](https://eupl.eu/1.2/es/)** — Licencia Pública de la Unión Europea
+## Preparar y evaluar
 
-EDUmind® es una marca registrada en España (OEPM); puedes usar las apps y compartirlas gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, pide permiso (ver `TRADEMARKS.md` en los repositorios).
+| | |
+|---|---|
+| [![MiClase. Evalúa tu clase. Sin subir ni un dato.](portadas/miclase.jpg)](https://miclase.edumind.es)<br>**MiClase**<br>Notas, asistencia, exámenes e informes, por criterios.<br>[Abrir](https://miclase.edumind.es) · [Código](https://github.com/edumind-es/edumind-miclase) | [![MiApp. El currículo ya está puesto. Tú pones la idea.](portadas/miapp.jpg)](https://miapp.edumind.es)<br>**MiApp**<br>Una IA redacta el borrador de rúbricas y situaciones de aprendizaje.<br>[Abrir](https://miapp.edumind.es) · [Código](https://github.com/edumind-es/edumind-miapp) |
+| [![Cámara de evidencias. Enseña el trabajo. No las caras.](portadas/camara.jpg)](https://cam.edumind.es)<br>**Cámara de evidencias**<br>Tapa caras y nombres antes de guardar la foto.<br>[Abrir](https://cam.edumind.es) · [Código](https://github.com/edumind-es/depurador-lopd) | [![Inventario. ¿Quién tiene el portátil? Míralo aquí.](portadas/inventario.jpg)](https://inventario.edumind.es)<br>**Inventario**<br>Los equipos del centro y sus préstamos, con documento firmado.<br>[Abrir](https://inventario.edumind.es) · [Código](https://github.com/edumind-es/inventario-edumind) |
 
-## Repositorios
+## En la pantalla del aula
 
-| Repositorio | App en producción | Qué es |
-|---|---|---|
-| [pasos-v2](https://github.com/edumind-es/pasos-v2) | [pasos.edumind.es](https://pasos.edumind.es) | Planificación educativa y tableros multimodales |
-| [edumind-board](https://github.com/edumind-es/edumind-board) | [board.edumind.es](https://board.edumind.es) | Pizarra de aula local-first (PWA) |
-| [liga-de-valores](https://github.com/edumind-es/liga-de-valores) | [liga.edumind.es](https://liga.edumind.es) | Gestión de ligas deportivas escolares |
-| [motion-stopmotion](https://github.com/edumind-es/motion-stopmotion) | [motion.edumind.es](https://motion.edumind.es) | Editor de stop-motion para el aula |
-| [geobreath](https://github.com/edumind-es/geobreath) | [breath.edumind.es](https://breath.edumind.es) | Respiración consciente con guías geométricas |
-| [edumind-robotics](https://github.com/edumind-es/edumind-robotics) | [robotics.edumind.es](https://robotics.edumind.es) | Plataforma de robótica educativa |
-| [juegos-de-viaje](https://github.com/edumind-es/juegos-de-viaje) | [games.edumind.es](https://games.edumind.es) | Minijuegos educativos offline para peques de 5 a 8 años |
-| [edumind-footer](https://github.com/edumind-es/edumind-footer) | — | Componente footer compartido (React, i18n es/en/gl) |
-| [inventario-edumind](https://github.com/edumind-es/inventario-edumind) | — | Inventario local-first de recursos digitales para centros |
-| [edumind-miclase](https://github.com/edumind-es/edumind-miclase) | [miclase.edumind.es](https://miclase.edumind.es) | Cuaderno docente local-first (los datos de aula viven en el navegador) |
-| [edumind-quiz](https://github.com/edumind-es/edumind-quiz) | [quiz.edumind.es](https://quiz.edumind.es) | Quiz educativo con dinámica de juego |
-| [eink-edumind](https://github.com/edumind-es/eink-edumind) | — | Sistema CSS para lectura e-ink e impresión |
-| [edumind-miapp](https://github.com/edumind-es/edumind-miapp) | [miapp.edumind.es](https://miapp.edumind.es) | Asistente educativo con IA |
-| [reloj](https://github.com/edumind-es/reloj) | [reloj.edumind.es](https://reloj.edumind.es) | Temporizadores para el aula (PWA local first, sin cuentas) |
-| [forxa](https://github.com/edumind-es/forxa) | [forxa.edumind.es](https://forxa.edumind.es) | Diseño para impresora 3D y cortadora láser en el aula |
-| [ditados](https://github.com/edumind-es/ditados) | [dictados.edumind.es](https://dictados.edumind.es) | Dictados en gallego y castellano para proyectar, imprimir y corregir |
-| [edumind-hilo](https://github.com/edumind-es/edumind-hilo) | [hilos.edumind.es](https://hilos.edumind.es) | Sociograma de aula local-first, sin servidor |
-| [depurador-lopd](https://github.com/edumind-es/depurador-lopd) | [cam.edumind.es](https://cam.edumind.es) | Cámara de evidencias de aprendizaje anonimizadas en el propio dispositivo |
-| [motor](https://github.com/edumind-es/motor) | [motor.edumind.es](https://motor.edumind.es) | Análisis psicomotor para Educación Física con la cámara del dispositivo |
+| | |
+|---|---|
+| [![Reloj. ¿Cuánto queda? Ya lo están viendo.](portadas/reloj.jpg)](https://reloj.edumind.es)<br>**Reloj**<br>Temporizadores grandes para proyectar, de Infantil a FP.<br>[Abrir](https://reloj.edumind.es) · [Código](https://github.com/edumind-es/reloj) | [![Board. La clase entera, en una pizarra.](portadas/board.jpg)](https://board.edumind.es)<br>**Board**<br>Prepara un tablero, proyéctalo y compártelo.<br>[Abrir](https://board.edumind.es) · [Código](https://github.com/edumind-es/edumind-board) |
+| [![Dictados. Corrige el dictado. Sin tachar en rojo.](portadas/ditados.jpg)](https://dictados.edumind.es)<br>**Dictados**<br>Para proyectar, escuchar e imprimir, en castellano y en gallego.<br>[Abrir](https://dictados.edumind.es) · [Código](https://github.com/edumind-es/ditados) | [![Pasos. ¿Y ahora qué toca? Está en la pizarra.](portadas/pasos.jpg)](https://pasos.edumind.es)<br>**Pasos**<br>Rutinas con dibujos que la clase sigue paso a paso.<br>[Abrir](https://pasos.edumind.es) · [Código](https://github.com/edumind-es/pasos-v2) |
 
-Los repositorios son *releases* de código saneadas para revisión y auditoría: no incluyen secretos, configuración de despliegue ni datos de aula. Ver `OPEN_SOURCE_RELEASE.md` en el repositorio, cuando exista.
+## Crear y aprender haciendo
 
-## Marco pedagógico
+| | |
+|---|---|
+| [![Forxa. Dibuja una pieza. Sácala de la pantalla.](portadas/forxa.jpg)](https://forxa.edumind.es)<br>**Forxa**<br>Diseño para impresora 3D y cortadora láser, desde 3.º de Primaria.<br>[Abrir](https://forxa.edumind.es) · [Código](https://github.com/edumind-es/forxa) | [![Robotics. Programa un robot. Sin tener robot.](portadas/robotics.jpg)](https://robotics.edumind.es)<br>**Robotics**<br>Una micro:bit simulada en el navegador.<br>[Abrir](https://robotics.edumind.es) · [Código](https://github.com/edumind-es/edumind-robotics) |
+| [![Motion. Mueve, foto. Mueve, foto. Ya es una película.](portadas/motion.jpg)](https://motion.edumind.es)<br>**Motion**<br>Animación fotograma a fotograma con la cámara.<br>[Abrir](https://motion.edumind.es) · [Código](https://github.com/edumind-es/motion-stopmotion) | [![Quiz. Ellos preguntan. Tú das el visto bueno.](portadas/quiz.jpg)](https://quiz.edumind.es)<br>**Quiz**<br>Un juego con las preguntas que escribe el alumnado.<br>[Abrir](https://quiz.edumind.es) · [Código](https://github.com/edumind-es/edumind-quiz) |
 
-Las apps se apoyan en **Los Cinco Mundos** (físico, mental, emocional, social e interior), el framework pedagógico propio del proyecto. Más contexto en [edumind.es](https://edumind.es).
+## El grupo, el cuerpo y la calma
 
-## Cómo colaborar
+| | |
+|---|---|
+| [![Hilo. ¿Quién queda fuera? Míralo antes de agrupar.](portadas/hilo.jpg)](https://hilos.edumind.es)<br>**Hilo**<br>El mapa de relaciones del grupo, para formar equipos.<br>[Abrir](https://hilos.edumind.es) · [Código](https://github.com/edumind-es/edumind-hilo) | [![Liga de Valores. Ganan todos los partidos. No van primeros.](portadas/liga.jpg)](https://liga.edumind.es)<br>**Liga de Valores**<br>También puntúan el juego limpio, el arbitraje y la grada.<br>[Abrir](https://liga.edumind.es) · [Código](https://github.com/edumind-es/liga-de-valores) |
+| [![GeoBreath. Toca la pantalla. Respira toda la clase.](portadas/geobreath.jpg)](https://breath.edumind.es)<br>**GeoBreath**<br>Una figura marca cuándo inspirar, aguantar y exhalar.<br>[Abrir](https://breath.edumind.es) · [Código](https://github.com/edumind-es/geobreath) | [![Ψmotor. Tú observas. La cámara mide.](portadas/motor.jpg)](https://motor.edumind.es)<br>**Ψmotor**<br>Pruebas de equilibrio, salto, reacción o lateralidad.<br>[Abrir](https://motor.edumind.es) · [Código](https://github.com/edumind-es/motor) |
 
-La mayoría de los repositorios tiene guía de contribución, código de conducta y plantillas de issue, todo en español. **Se puede colaborar sin programar**: contar cómo funciona una app en tu aula, reportar un fallo, revisar los textos o traducir al gallego, catalán, euskera o inglés.
+## Y para el viaje
 
-Si encuentras un fallo de seguridad, no abras un issue público: escribe a **contacto@edumind.es** con el asunto `[Seguridad]`. Ver el `SECURITY.md` de cada repositorio.
+| | |
+|---|---|
+| [![Juegos de viaje. Viaje largo. Diez juegos.](portadas/juegos.jpg)](https://games.edumind.es) | **Juegos de viaje**<br>Para niñas y niños de 5 a 8 años. Sin internet ni anuncios.<br>[Abrir](https://games.edumind.es) · [Código](https://github.com/edumind-es/juegos-de-viaje) |
+
+Los nombres y los datos de las imágenes son inventados.
+
+## Dónde están los datos
+
+Cada app guarda lo suyo de una manera. En su página hay un apartado que lo cuenta, con sus riesgos. Léelo antes de escribir datos del alumnado.
+
+## ¿Puedo usarlas en mi clase?
+
+Sí. Son gratis y no tienes que pedir permiso. Úsalas con tu alumnado y compártelas con tu claustro y con quien quieras.
+
+**¿Puedo adaptarlas?** También. Si publicas tu versión, mantén la misma licencia libre y cita el original.
+
+**¿Y el logo de EDUmind?** Déjalo tal cual. Puedes usar las apps y compartirlas gratis con su nombre y su logo, sin pedir permiso ni deber nada. Si modificas una y publicas tu versión, ponle otro nombre y otro logo, para que se sepa que es tuya. Si quieres vender algo con la marca EDUmind, escríbeme antes.
+
+## Cómo ayudar, sin programar
+
+- Cuenta cómo te ha ido en clase, sin datos del alumnado.
+- Avisa de un fallo o de un texto que no se entiende, en la página de esa app.
+- Traduce o revisa una traducción.
+
+Si el fallo es de seguridad, no lo publiques: escribe a **contacto@edumind.es** con el asunto `[Seguridad]`.
+
+## Qué hay detrás
+
+Las apps se apoyan en **Los Cinco Mundos**: físico, mental, emocional, social e interior. Es el marco pedagógico propio del proyecto. Las crea y las mantiene [Luis Vilela Acuña](https://github.com/luisvilelaacuna), conversando con una IA.
+
+EDUmind es un proyecto personal, no un producto oficial de ninguna administración.
+
+**EDUmind® · Luis Vilela Acuña**
+
+<sub>Software libre: AGPL-3.0 o posterior, o EUPL-1.2, a tu elección, salvo que el repositorio indique otra cosa. EDUmind® es marca registrada; puedes compartir gratis las apps originales con su nombre y su logo.</sub>
+
+<details>
+<summary><b>Para quien programa</b></summary>
+
+- [Guía para colaborar](https://github.com/edumind-es/.github/blob/main/CONTRIBUTING.md) y [política de seguridad](https://github.com/edumind-es/.github/blob/main/SECURITY.md).
+- [edumind-footer](https://github.com/edumind-es/edumind-footer): el pie común de las apps, en React y en tres idiomas.
+- [eink-edumind](https://github.com/edumind-es/eink-edumind): estilos CSS para tinta electrónica e impresión.
+- Textos de las licencias: [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) y [EUPL-1.2](https://eupl.eu/1.2/es/). El uso de la marca está en el `TRADEMARKS.md` de cada repositorio.
+
+Los repositorios son versiones preparadas para publicar: no llevan claves ni datos de aula. Cuando existe, `OPEN_SOURCE_RELEASE.md` explica qué se ha dejado fuera.
+
+</details>
