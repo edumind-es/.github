@@ -11,7 +11,7 @@ Salvo que el repositorio indique otra cosa, el código se publica bajo doble lic
 - **[AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html)** — GNU Affero General Public License
 - **[EUPL-1.2](https://eupl.eu/1.2/es/)** — Licencia Pública de la Unión Europea
 
-EDUmind® es una marca registrada en España (OEPM); los logos y la identidad de marca no forman parte de la licencia de software (ver `TRADEMARKS.md` en los repositorios).
+EDUmind® es una marca registrada en España (OEPM); puedes usar las apps y compartirlas gratis con su nombre y su logo, sin pedir permiso. Si publicas una versión modificada, ponle otro nombre y otro logo. Para usar la marca con fines comerciales, pide permiso (ver `TRADEMARKS.md` en los repositorios).
 
 ## Repositorios
 
