@@ -13,7 +13,7 @@ Gracias por tu interés. Estos repositorios son releases públicas de apps en pr
 - El código aportado se licencia bajo el esquema del repo: **AGPL-3.0-or-later OR EUPL-1.2**.
 - Sin datos personales (ni de alumnado ni de docentes) en código, tests o fixtures.
 - Sin secretos ni configuración de despliegue.
-- La marca EDUmind® no forma parte de la licencia (ver TRADEMARKS.md).
+- Puedes compartir gratis los proyectos con el nombre y el logo de EDUmind®; una versión modificada que publiques por tu cuenta lleva los tuyos (ver TRADEMARKS.md).
 
 ## Seguridad
 
